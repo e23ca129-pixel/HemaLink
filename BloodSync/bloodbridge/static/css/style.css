@@ -1,0 +1,362 @@
+/* =========================================================
+   HemaLink – Professional UI Stylesheet
+   Theme: Medical / Healthcare / Trust-Based
+========================================================= */
+
+/* ---------- Root Variables ---------- */
+:root {
+    --primary: #7c3aed;          /* Purple */
+    --primary-dark: #6d28d9;
+    --secondary: #1f2937;        /* Slate gray */
+    --accent: #0d6efd;           /* Subtle blue accent */
+    --bg-light: #f4f6f8;
+    --bg-white: #ffffff;
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+    --border-light: #e5e7eb;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* ---------- Global Styles ---------- */
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding-top: 64px;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+/* ---------- Hero Section ---------- */
+.hero-section {
+    background: linear-gradient(120deg, #fff, #f3e8ff);
+    padding: 90px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+/* ---------- Index Hero Background (user-provided) ---------- */
+/* Use this class on the hero section to apply a full-bleed background image */
+.hero-section.index-hero-bg {
+    background-image: url('/static/images/bg.jpg') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    position: relative;
+    overflow: hidden;
+    padding: 70px 0;
+    border-bottom: none;
+}
+
+.hero-section.index-hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(18,7,28,0.3), rgba(18,7,28,0.4));
+    z-index: 1;
+}
+
+.hero-section.index-hero-bg .container,
+.hero-section.index-hero-bg .row,
+.hero-section.index-hero-bg .hero-image {
+    position: relative;
+    z-index: 2; /* place content above overlay */
+}
+
+.hero-section.index-hero-bg h1 {
+    color: #ffffff !important;
+}
+
+.hero-section.index-hero-bg .text-danger {
+    color: #999999 !important;
+}
+
+.hero-section.index-hero-bg p {
+    color: #ffffff !important;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background-color: var(--bg-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar.bg-danger {
+    background-color: var(--primary) !important;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.hemalink-logo-navbar {
+    height: 40px;
+    width: auto;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.hemalink-logo-footer {
+    height: 30px;
+    width: auto;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.hemalink-logo-hero {
+    height: 200px;
+    width: auto;
+}
+/* ---------- Hero Section ---------- */
+.hero-section {
+    background: linear-gradient(120deg, #fff, #f3e8ff);
+    padding: 90px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.hero-section h1 {
+    font-size: 2.8rem;
+}
+
+.hero-image {
+    animation: softFloat 4s ease-in-out infinite;
+}
+
+@keyframes softFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ---------- Section Containers ---------- */
+.section {
+    padding: 70px 0;
+}
+
+/* ---------- Cards (Unified Design) ---------- */
+.card,
+.stat-card,
+.feature-card,
+.donor-card,
+.request-card,
+.inventory-card {
+    background-color: var(--bg-white);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+}
+
+.card:hover,
+.feature-card:hover,
+.donor-card:hover,
+.request-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ---------- Stats Cards ---------- */
+.stat-card {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.stat-card h3 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* ---------- Feature Cards ---------- */
+.feature-card {
+    padding: 30px;
+    height: 100%;
+}
+
+.feature-card i {
+    color: var(--primary);
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border-light);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 10px 18px;
+    transition: all 0.25s ease;
+}
+
+.btn-danger {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-danger:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    box-shadow: 0 6px 16px rgba(177,18,38,0.3);
+    transform: translateY(-2px);
+}
+
+.btn-outline-danger {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+/* Override Bootstrap danger colors for purple theme */
+.text-danger {
+    color: var(--primary) !important;
+}
+
+.bg-danger:not(.navbar) {
+    background-color: var(--primary) !important;
+}
+
+.border-danger {
+    border-color: var(--primary) !important;
+}
+
+/* ---------- Forms ---------- */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(177,18,38,0.15);
+}
+
+/* ---------- Tables ---------- */
+.table {
+    background: var(--bg-white);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background-color: #f9fafb;
+    color: var(--secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-light);
+}
+
+/* ---------- Badges ---------- */
+.badge {
+    border-radius: 20px;
+    font-weight: 500;
+    padding: 6px 12px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: var(--bg-white);
+    border-top: 1px solid var(--border-light);
+}
+
+footer a {
+    color: var(--text-muted);
+}
+
+footer a:hover {
+    color: var(--primary);
+}
+
+/* ---------- Admin Dashboard ---------- */
+.admin-section .card.bg-dark h3 {
+    color: #ffffff !important;
+}
+
+.admin-section .card.bg-dark p {
+    color: #ffffff !important;
+}
+
+/* ---------- CTA Section ---------- */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+}
+
+/* ---------- Animations ---------- */
+.fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 6px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 50px 0;
+        text-align: center;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+}
+
+/* ---------- Print ---------- */
+@media print {
+    .navbar, footer, .btn {
+        display: none !important;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
